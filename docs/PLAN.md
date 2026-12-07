@@ -110,13 +110,13 @@ Builds the agent with `create_agent`, keeping the entry point `run(claim_id, thr
 
 Success criteria:
 
-- [ ] With a stub model, a claim is read, approved, paid and `decided`, and its steps are saved in order
-- [ ] With a stub model that tries to pay $1,500.00 without a sign-off, the tool returns the refusal, the run finishes and nothing is paid
-- [ ] A test shows the agent has exactly the five tools above
-- [ ] A test shows the system prompt is the text from `GET /api/instructions`
-- [ ] Tests of the command line show that it works waiting claims in order, skips the others, and works only the claim named
-- [ ] With the real model, `uv run -m agent CLM-1001` ends with a decision, a reason and a policy section
-- [ ] `npm run check:python` passes
+- [x] With a stub model, a claim is read, approved, paid and `decided`, and its steps are saved in order
+- [x] With a stub model that tries to pay $1,500.00 without a sign-off, the tool returns the refusal, the run finishes and nothing is paid
+- [x] A test shows the agent has exactly the five tools above
+- [x] A test shows the system prompt is the text from `GET /api/instructions`
+- [x] Tests of the command line show that it works waiting claims in order, skips the others, and works only the claim named
+- [x] With the real model, `uv run -m agent CLM-1001` ends with a decision, a reason and a policy section
+- [x] `npm run check:python` passes
 
 ## Phase 4: The queue and the claim page
 

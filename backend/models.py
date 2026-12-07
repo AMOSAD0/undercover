@@ -127,3 +127,7 @@ class NewPayment(BaseModel):
 
 class NewSignOff(BaseModel):
     handler_id: str
+
+
+class Instructions(BaseModel):
+    instructions: str

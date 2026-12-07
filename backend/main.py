@@ -8,12 +8,13 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException
 
-from backend.database import prepare, read_data, transaction
+from backend.database import DATA, ROOT, prepare, read_data, transaction
 from backend.models import (
     Claim,
     ClaimSummary,
     Customer,
     Handler,
+    Instructions,
     NewDecision,
     NewPayment,
     NewSignOff,
@@ -231,3 +232,12 @@ def sign_off_claim(claim_id: str, sign_off: NewSignOff) -> dict[str, Any]:
             [handler["name"], claim_id],
         )
         return record_payment(db, find_claim(db, claim_id))
+
+
+@app.get("/api/instructions", operation_id="get_instructions")
+def get_instructions() -> Instructions:
+    """Get the agent's instructions, with the policy wording."""
+    files = [ROOT / "backend" / "instructions.md", DATA / "policy_wording.md"]
+    return Instructions(
+        instructions="\n".join(file.read_text(encoding="utf-8") for file in files)
+    )
