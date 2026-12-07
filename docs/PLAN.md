@@ -128,13 +128,13 @@ Builds the two screens handlers use most, in the UnderCover brand.
 
 Success criteria:
 
-- [ ] The queue shows 25 claims, and the counts add up to 25
-- [ ] Choosing CLM-1001 opens its page with the story, three items, four documents, policy and history; the back button returns to the queue
-- [ ] The decided claim from phase 3 shows its decision, payout, reason and policy section
-- [ ] Amounts read like $1,250.00, and statuses read "Waiting", "In progress", "Waiting for sign-off" and "Decided"
-- [ ] If the backend is down, the page says so
-- [ ] Both pages are checked in the browser in light and dark mode, at desktop and phone widths
-- [ ] `npm run check:ts` passes
+- [x] The queue shows 25 claims, and the counts add up to 25
+- [x] Choosing CLM-1001 opens its page with the story, three items, four documents, policy and history; the back button returns to the queue
+- [x] The decided claim from phase 3 shows its decision, payout, reason and policy section
+- [x] Amounts read like $1,250.00, and statuses read "Waiting", "In progress", "Waiting for sign-off" and "Decided"
+- [x] If the backend is down, the page says so
+- [x] Both pages are checked in the browser in light and dark mode, at desktop and phone widths
+- [x] `npm run check:ts` passes
 
 ## Phase 5: Live steps, sign-off and instructions
 
