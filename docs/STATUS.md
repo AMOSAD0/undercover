@@ -1,10 +1,12 @@
 # Status
 
-A hello-world skeleton with every check in place:
+The claims pilot is being built, following `docs/PLAN.md`.
 
-- `backend/`: one route, `GET /api/health`
-- `agent/`: the entry point `run(claim_id, thread_id)`, with one tool that calls the health route
-- `dashboard/`: one page that shows whether the backend is up
-- `e2e/`: one test of that page
+- `backend/`: the claims, policies, customers and handlers, in SQLite
+- `agent/`, `dashboard/` and `e2e/`: still the hello-world skeleton
 
-Nothing of UnderCover is built yet. Update this file as you build.
+## Commands
+
+- `npm run dev`: start the backend and the dashboard, at http://localhost:5173
+- `uv run -m backend.reset`: put every claim back to waiting
+- `npm run check`: run every check
