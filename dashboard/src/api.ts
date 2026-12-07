@@ -57,11 +57,26 @@ export interface Customer {
   }[];
 }
 
+export interface Step {
+  step_id: number;
+  created_at: string;
+  text: string;
+}
+
+export interface Handler {
+  handler_id: string;
+  name: string;
+  role: string;
+}
+
 interface Responses {
   claims: ClaimSummary[];
   claim: Claim;
   policy: Policy;
   customer: Customer;
+  steps: Step[];
+  handlers: Handler[];
+  instructions: { instructions: string };
 }
 
 const BACKEND_DOWN = "The backend isn't responding.";

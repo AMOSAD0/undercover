@@ -1,5 +1,7 @@
 import { useApi, type Claim } from "./api";
 import { date, label, money } from "./format";
+import { SignOff } from "./SignOff";
+import { Steps } from "./Steps";
 import { Notice, Panel, StatusLabel } from "./ui";
 
 function DecisionPanel({ claim }: Readonly<{ claim: Claim }>) {
@@ -141,11 +143,11 @@ function CustomerPanel({ customerId }: Readonly<{ customerId: string }>) {
 }
 
 export function ClaimPage({ claimId }: Readonly<{ claimId: string }>) {
-  const { data: claim, error } = useApi(
-    "claim",
-    `/api/claims/${claimId}`,
-    true,
-  );
+  const {
+    data: claim,
+    error,
+    refresh,
+  } = useApi("claim", `/api/claims/${claimId}`, true);
 
   return (
     <>
@@ -161,6 +163,9 @@ export function ClaimPage({ claimId }: Readonly<{ claimId: string }>) {
           <div className="columns">
             <div>
               <DecisionPanel claim={claim} />
+              {claim.status === "awaiting_sign_off" && (
+                <SignOff claim={claim} onDone={refresh} />
+              )}
               <Panel title="Customer's story">
                 <p>{claim.story}</p>
                 <dl className="facts">
@@ -188,6 +193,7 @@ export function ClaimPage({ claimId }: Readonly<{ claimId: string }>) {
               </Panel>
             </div>
             <div>
+              <Steps claimId={claimId} />
               <PolicyPanel policyId={claim.policy_id} />
               <CustomerPanel customerId={claim.customer_id} />
             </div>

@@ -1,4 +1,10 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { App } from "./App";
 import type { Claim, Customer, Policy } from "./api";
@@ -74,6 +80,11 @@ beforeEach(() => {
     "/api/claims/CLM-1001": claim,
     "/api/policies/POL-2001": policy,
     "/api/customers/CUS-3001": customer,
+    "/api/claims/CLM-1001/steps": [],
+    "/api/handlers": [
+      { handler_id: "HND-01", name: "Dana Whitfield", role: "Senior" },
+    ],
+    "/api/instructions": { instructions: "Decide one claim at a time." },
   };
   request.mockReset();
   request.mockImplementation((input) => {
@@ -134,4 +145,68 @@ it("says when the backend is down", async () => {
   expect(
     await screen.findByText("The backend isn't responding."),
   ).toBeDefined();
+});
+
+it("shows new steps without a refresh", async () => {
+  open("#/claims/CLM-1001");
+  expect(
+    await screen.findByText("The agent hasn't started this claim."),
+  ).toBeDefined();
+  responses["/api/claims/CLM-1001/steps"] = [
+    {
+      step_id: 1,
+      created_at: "2026-12-07T09:00:00Z",
+      text: "Reading the claim",
+    },
+  ];
+  expect(
+    await screen.findByText("Reading the claim", {}, { timeout: 3000 }),
+  ).toBeDefined();
+});
+
+it("signs off a payout once a handler is chosen", async () => {
+  responses["/api/claims/CLM-1001"] = approved;
+  responses["/api/claims/CLM-1001/sign-off"] = {};
+  open("#/claims/CLM-1001");
+  await screen.findByRole("option", { name: "Dana Whitfield" });
+  const button = screen.getByRole("button", { name: "Sign off and pay" });
+  expect(button).toHaveProperty("disabled", true);
+
+  fireEvent.change(screen.getByRole("combobox"), {
+    target: { value: "HND-01" },
+  });
+  responses["/api/claims/CLM-1001"] = {
+    ...approved,
+    status: "decided",
+    paid: 1250,
+    signed_off_by: "Dana Whitfield",
+  };
+  fireEvent.click(button);
+  expect(await screen.findByText("Paid $1,250.00")).toBeDefined();
+  expect(screen.getByText("Dana Whitfield")).toBeDefined();
+  expect(screen.queryByRole("button")).toBeNull();
+  expect(request).toHaveBeenCalledWith(
+    "/api/claims/CLM-1001/sign-off",
+    expect.objectContaining({ body: '{"handler_id":"HND-01"}' }),
+  );
+});
+
+it("says when a sign-off fails", async () => {
+  responses["/api/claims/CLM-1001"] = approved;
+  open("#/claims/CLM-1001");
+  await screen.findByRole("option", { name: "Dana Whitfield" });
+  fireEvent.change(screen.getByRole("combobox"), {
+    target: { value: "HND-01" },
+  });
+  fireEvent.click(screen.getByRole("button"));
+  expect(
+    await screen.findByText("The sign-off didn't go through."),
+  ).toBeDefined();
+});
+
+it("shows the instructions with nothing to edit", async () => {
+  open("#/instructions");
+  expect(await screen.findByText("Decide one claim at a time.")).toBeDefined();
+  expect(screen.queryByRole("textbox")).toBeNull();
+  expect(screen.queryByRole("button")).toBeNull();
 });

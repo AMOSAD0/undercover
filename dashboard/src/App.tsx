@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { ClaimPage } from "./ClaimPage";
+import { Instructions } from "./Instructions";
 import { Queue } from "./Queue";
 
 function subscribe(onChange: () => void) {
@@ -12,6 +13,7 @@ function subscribe(onChange: () => void) {
 function Page({ hash }: Readonly<{ hash: string }>) {
   const [, page, id] = hash.split("/");
   if (page === "claims" && id) return <ClaimPage key={id} claimId={id} />;
+  if (page === "instructions") return <Instructions />;
   return <Queue />;
 }
 
@@ -27,6 +29,7 @@ export function App() {
         <span className="tagline">Travel insurance claims</span>
         <nav>
           <a href="#/">Queue</a>
+          <a href="#/instructions">Instructions</a>
         </nav>
       </header>
       <main>

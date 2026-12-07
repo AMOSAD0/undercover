@@ -146,11 +146,11 @@ Builds the parts that let handlers follow the agent and stay in control.
 
 Success criteria:
 
-- [ ] With CLM-1002 open in the browser, `uv run -m agent CLM-1002` makes steps appear one by one without a refresh
-- [ ] A claim waiting for sign-off can't be signed off until a handler is chosen; signing off then shows the handler, the payment and "Decided"
-- [ ] The button appears only on claims waiting for sign-off
-- [ ] The instructions page matches `GET /api/instructions` and has nothing to edit
-- [ ] `npm run check:ts` passes
+- [x] With CLM-1002 open in the browser, `uv run -m agent CLM-1002` makes steps appear one by one without a refresh
+- [x] A claim waiting for sign-off can't be signed off until a handler is chosen; signing off then shows the handler, the payment and "Decided"
+- [x] The button appears only on claims waiting for sign-off
+- [x] The instructions page matches `GET /api/instructions` and has nothing to edit
+- [x] `npm run check:ts` passes
 
 ## Phase 6: End-to-end tests and a live run
 

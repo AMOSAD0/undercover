@@ -4,7 +4,7 @@ The claims pilot is being built, following `docs/PLAN.md`.
 
 - `backend/`: the claims and records in SQLite, the rules for decisions, payments and sign-off, and the agent's instructions in `instructions.md`
 - `agent/`: the UnderCover Agent, which works claims through the backend's API
-- `dashboard/`: the claims queue and a page for each claim
+- `dashboard/`: the claims queue, a page for each claim with the agent's live steps and the sign-off, and the agent's instructions
 - `e2e/`: one test of the queue
 
 ## Commands
