@@ -1,11 +1,11 @@
 # Status
 
-The claims pilot is being built, following `docs/PLAN.md`.
+The claims pilot is built, following `docs/PLAN.md`. One check is left: a live run of all 25 claims, which needs OpenRouter credits. So far the agent has worked CLM-1001, CLM-1002 and CLM-1003 with `openrouter/free`.
 
 - `backend/`: the claims and records in SQLite, the rules for decisions, payments and sign-off, and the agent's instructions in `instructions.md`
 - `agent/`: the UnderCover Agent, which works claims through the backend's API
 - `dashboard/`: the claims queue, a page for each claim with the agent's live steps and the sign-off, and the agent's instructions
-- `e2e/`: one test of the queue
+- `e2e/`: tests of the whole pilot, with their own servers and database and no model
 
 ## Commands
 

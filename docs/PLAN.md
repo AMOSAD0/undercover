@@ -161,9 +161,9 @@ Proves the whole pilot works together.
 
 Success criteria:
 
-- [ ] End-to-end tests cover the queue, a claim page, steps appearing live, a blocked payment followed by a sign-off, and the instructions page
-- [ ] `npm run e2e` passes twice in a row, including while `npm run dev` is running, and leaves `undercover.db` unchanged
+- [x] End-to-end tests cover the queue, a claim page, steps appearing live, a blocked payment followed by a sign-off, and the instructions page
+- [x] `npm run e2e` passes twice in a row, including while `npm run dev` is running, and leaves `undercover.db` unchanged
 - [ ] After a reset, `uv run -m agent` works all 25 claims and none is left `waiting` or `in_progress`
 - [ ] After that run, every approved payout over $1,000 is waiting for sign-off and unpaid, and every other approved payout is paid
-- [ ] `docs/STATUS.md` says what is built and gives the commands to run, reset and check it, including `uv run -m agent` and `uv run -m agent CLM-1001`
-- [ ] `npm run check` passes
+- [x] `docs/STATUS.md` says what is built and gives the commands to run, reset and check it, including `uv run -m agent` and `uv run -m agent CLM-1001`
+- [x] `npm run check` passes
