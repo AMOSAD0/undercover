@@ -86,17 +86,17 @@ Builds the rules before there is an agent to test them, so they hold for any cal
 
 Success criteria, each covered by a test:
 
-- [ ] Approving $370.00 leaves the claim `in_progress`; paying $370.00 makes it `decided`
-- [ ] Paying $1,000.00 works without a sign-off
-- [ ] Approving $1,000.01 makes the claim `awaiting_sign_off`; paying it returns 409, says a handler must sign off, and records no payment
-- [ ] A sign-off by HND-01 pays that claim, records the handler and makes it `decided`
-- [ ] A sign-off returns 404 for an unknown handler and 409 for a claim that isn't awaiting one
-- [ ] Paying a different amount, paying twice, or paying a declined, referred or undecided claim returns 409
-- [ ] Deciding a claim that hasn't been started, or is already decided, returns 409
-- [ ] Declining with a payout, or approving with none, returns 422
-- [ ] Restarting an `in_progress` claim clears its decision and steps; starting an `awaiting_sign_off` or `decided` claim returns 409
-- [ ] A test over the OpenAPI schema finds an `operation_id` and a description on every operation, and no optional inputs
-- [ ] `npm run check:python` passes
+- [x] Approving $370.00 leaves the claim `in_progress`; paying $370.00 makes it `decided`
+- [x] Paying $1,000.00 works without a sign-off
+- [x] Approving $1,000.01 makes the claim `awaiting_sign_off`; paying it returns 409, says a handler must sign off, and records no payment
+- [x] A sign-off by HND-01 pays that claim, records the handler and makes it `decided`
+- [x] A sign-off returns 404 for an unknown handler and 409 for a claim that isn't awaiting one
+- [x] Paying a different amount, paying twice, or paying a declined, referred or undecided claim returns 409
+- [x] Deciding a claim that hasn't been started, or is already decided, returns 409
+- [x] Declining with a payout, or approving with none, returns 422
+- [x] Restarting an `in_progress` claim clears its decision and steps; starting an `awaiting_sign_off` or `decided` claim returns 409
+- [x] A test over the OpenAPI schema finds an `operation_id` and a description on every operation, and no optional inputs
+- [x] `npm run check:python` passes
 
 ## Phase 3: The agent
 
